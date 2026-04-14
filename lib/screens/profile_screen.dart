@@ -163,7 +163,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: AppColors.primary.withValues(alpha: 0.3),
+                              color: AppColors.primary.withOpacity( 0.3),
                               blurRadius: 20,
                               offset: const Offset(0, 10),
                             ),
