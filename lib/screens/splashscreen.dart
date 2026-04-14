@@ -29,7 +29,7 @@ class _SplashScreenState extends State<SplashScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset('assets/images/logo.png', scale: 3),
+            const FlutterLogo(size: 96),
             const SizedBox(height: 37),
             const CircularProgressIndicator(color: Color.fromARGB(255, 0, 0, 0)),
           ])
