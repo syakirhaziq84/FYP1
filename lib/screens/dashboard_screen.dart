@@ -59,75 +59,79 @@ class _DashboardScreenState extends State<DashboardScreen> {
       context: context,
       isScrollControlled: true,
       builder: (context) {
-        return Padding(
-          padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
-          child: Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: Form(
-              key: _formKey,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Text('New Application', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-                  const SizedBox(height: 12),
-                  TextFormField(
-                    controller: bankController,
-                    decoration: const InputDecoration(labelText: 'Bank Name'),
-                    validator: (v) => (v == null || v.isEmpty) ? 'Enter bank name' : null,
+        return StatefulBuilder(
+          builder: (context, setModalState) {
+            return Padding(
+              padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+              child: Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Form(
+                  key: _formKey,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Text('New Application', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                      const SizedBox(height: 12),
+                      TextFormField(
+                        controller: bankController,
+                        decoration: const InputDecoration(labelText: 'Bank Name'),
+                        validator: (v) => (v == null || v.isEmpty) ? 'Enter bank name' : null,
+                      ),
+                      TextFormField(
+                        controller: amountController,
+                        keyboardType: TextInputType.number,
+                        decoration: const InputDecoration(labelText: 'Amount'),
+                        validator: (v) => (v == null || v.isEmpty) ? 'Enter amount' : null,
+                      ),
+                      DropdownButtonFormField<ApplicationStatus>(
+                        value: selectedStatus,
+                        items: ApplicationStatus.values.map((s) => DropdownMenuItem(value: s, child: Text(s.toString().split('.').last))).toList(),
+                        onChanged: (v) => setModalState(() => selectedStatus = v ?? ApplicationStatus.pending),
+                        decoration: const InputDecoration(labelText: 'Status'),
+                      ),
+                      TextFormField(
+                        controller: dateController,
+                        decoration: const InputDecoration(labelText: 'Application Date'),
+                        validator: (v) => (v == null || v.isEmpty) ? 'Enter date' : null,
+                      ),
+                      TextFormField(
+                        controller: progressController,
+                        keyboardType: TextInputType.number,
+                        decoration: const InputDecoration(labelText: 'Progress (0-100)'),
+                        validator: (v) {
+                          if (v == null || v.isEmpty) return 'Enter progress';
+                          final n = int.tryParse(v);
+                          if (n == null || n < 0 || n > 100) return 'Enter 0-100';
+                          return null;
+                        },
+                      ),
+                      const SizedBox(height: 12),
+                      ElevatedButton(
+                        onPressed: () {
+                          if (_formKey.currentState!.validate()) {
+                            setState(() {
+                              _loanApplications.insert(
+                                0,
+                                LoanApplication(
+                                  bankName: bankController.text,
+                                  amount: double.tryParse(amountController.text) ?? 0.0,
+                                  status: selectedStatus,
+                                  applicationDate: dateController.text,
+                                  progress: int.tryParse(progressController.text) ?? 0,
+                                ),
+                              );
+                            });
+                            Navigator.pop(context);
+                          }
+                        },
+                        child: const Text('Add Application'),
+                      ),
+                    ],
                   ),
-                  TextFormField(
-                    controller: amountController,
-                    keyboardType: TextInputType.number,
-                    decoration: const InputDecoration(labelText: 'Amount'),
-                    validator: (v) => (v == null || v.isEmpty) ? 'Enter amount' : null,
-                  ),
-                  DropdownButtonFormField<ApplicationStatus>(
-                    value: selectedStatus,
-                    items: ApplicationStatus.values.map((s) => DropdownMenuItem(value: s, child: Text(s.toString().split('.').last))).toList(),
-                    onChanged: (v) => selectedStatus = v ?? ApplicationStatus.pending,
-                    decoration: const InputDecoration(labelText: 'Status'),
-                  ),
-                  TextFormField(
-                    controller: dateController,
-                    decoration: const InputDecoration(labelText: 'Application Date'),
-                    validator: (v) => (v == null || v.isEmpty) ? 'Enter date' : null,
-                  ),
-                  TextFormField(
-                    controller: progressController,
-                    keyboardType: TextInputType.number,
-                    decoration: const InputDecoration(labelText: 'Progress (0-100)'),
-                    validator: (v) {
-                      if (v == null || v.isEmpty) return 'Enter progress';
-                      final n = int.tryParse(v);
-                      if (n == null || n < 0 || n > 100) return 'Enter 0-100';
-                      return null;
-                    },
-                  ),
-                  const SizedBox(height: 12),
-                  ElevatedButton(
-                    onPressed: () {
-                      if (_formKey.currentState!.validate()) {
-                        setState(() {
-                          _loanApplications.insert(
-                            0,
-                            LoanApplication(
-                              bankName: bankController.text,
-                              amount: double.tryParse(amountController.text) ?? 0.0,
-                              status: selectedStatus,
-                              applicationDate: dateController.text,
-                              progress: int.tryParse(progressController.text) ?? 0,
-                            ),
-                          );
-                        });
-                        Navigator.pop(context);
-                      }
-                    },
-                    child: const Text('Add Application'),
-                  ),
-                ],
+                ),
               ),
-            ),
-          ),
+            );
+          },
         );
       },
     );

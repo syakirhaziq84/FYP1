@@ -29,7 +29,19 @@ class _SplashScreenState extends State<SplashScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset('assets/images/logo.png', scale: 3),
+            Container(
+              width: 120,
+              height: 120,
+              decoration: BoxDecoration(
+                color: const Color(0xFF6366F1).withValues(alpha: 0.1),
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(
+                Icons.account_balance,
+                size: 64,
+                color: Color(0xFF6366F1),
+              ),
+            ),
             const SizedBox(height: 37),
             const CircularProgressIndicator(color: Color.fromARGB(255, 0, 0, 0)),
           ])
