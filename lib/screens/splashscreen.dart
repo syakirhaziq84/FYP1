@@ -13,11 +13,11 @@ class _SplashScreenState extends State<SplashScreen> {
   void initState() {
     super.initState();
     Future.delayed(const Duration(seconds: 3), () {
-      if (mounted){
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (context) => const LoginScreen()),
-      );
+      if (mounted) {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => const LoginScreen()),
+        );
       }
     });
   }
@@ -29,10 +29,21 @@ class _SplashScreenState extends State<SplashScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset('assets/images/logo.png', scale: 3),
+            Image.asset(
+              'assets/images/logo.png',
+              scale: 3,
+              errorBuilder: (context, error, stackTrace) {
+                return const Icon(
+                  Icons.account_balance_wallet,
+                  size: 80,
+                  color: Colors.black54,
+                );
+              },
+            ),
             const SizedBox(height: 37),
             const CircularProgressIndicator(color: Color.fromARGB(255, 0, 0, 0)),
-          ])
+          ],
+        ),
       ),
     );
   }
