@@ -4,7 +4,7 @@ import 'profile_screen.dart';
 import 'package:shariah_loan/app_colors.dart';
 
 class DashboardScreen extends StatefulWidget {
-  const DashboardScreen({Key? key}) : super(key: key);
+  const DashboardScreen({super.key});
 
   @override
   State<DashboardScreen> createState() => _DashboardScreenState();
@@ -16,7 +16,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   // Sample data - in real app, this would come from API
   final double creditScore = 750.0;
   final String creditRating = "Excellent";
-  List<LoanApplication> _loanApplications = [
+  final List<LoanApplication> _loanApplications = [
     LoanApplication(
       bankName: "RHB Bank",
       amount: 50000.0,
@@ -48,7 +48,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   ];
 
   void _showAddApplicationForm() {
-    final _formKey = GlobalKey<FormState>();
+    final formKey = GlobalKey<FormState>();
     final bankController = TextEditingController();
     final amountController = TextEditingController();
     ApplicationStatus selectedStatus = ApplicationStatus.pending;
@@ -66,7 +66,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               child: Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: Form(
-                  key: _formKey,
+                  key: formKey,
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -108,7 +108,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       const SizedBox(height: 12),
                       ElevatedButton(
                         onPressed: () {
-                          if (_formKey.currentState!.validate()) {
+                          if (formKey.currentState!.validate()) {
                             setState(() {
                               _loanApplications.insert(
                                 0,
@@ -388,22 +388,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
         child: BottomNavigationBar(
           currentIndex: _selectedIndex,
           onTap: (index) {
-            print('Tapped index: $index');
-            
             if (index == 2) {
-              print('Navigating to Profile...');
-              try {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const ProfileScreen()),
-                ).then((_) {
-                  setState(() => _selectedIndex = 0);
-                }).catchError((error) {
-                  print('Navigation error: $error');
-                });
-              } catch (e) {
-                print('Error: $e');
-              }
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const ProfileScreen()),
+              ).then((_) {
+                setState(() => _selectedIndex = 0);
+              });
             } else {
               setState(() => _selectedIndex = index);
             }

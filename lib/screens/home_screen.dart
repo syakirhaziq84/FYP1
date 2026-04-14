@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shariah_loan/app_colors.dart';
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({Key? key}) : super(key: key);
+  const HomeScreen({super.key});
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
